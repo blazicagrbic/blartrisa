@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DTS:Executable
+  xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/22/2026 7:06:00 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CURSOR-CLOUD"
+  DTS:CreatorName="Cursor"
+  DTS:DTSID="{DC7A71AF-682F-4CC2-9893-5E3F88AD8C9F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.0.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Export_INTF_RG_SCR_AR"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{94277886-9F79-45BB-8B57-1129B4014874}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationSqlServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0696FB24-0F77-445F-ADF1-EA8EC0BCEF4F}"
+      DTS:ObjectName="DestinationSqlServer">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESTINATION_SERVER;Initial Catalog=DESTINATION_DATABASE;Provider=MSOLEDBSQL;Integrated Security=SSPI;Persist Security Info=False;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Replace destination INTF_RG_SCR_AR data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Replaces dbo.INTF_RG_SCR_AR on the destination SQL Server with rows selected from the configured source linked server."
+      DTS:DTSID="{9CE92965-21A3-4BDE-88D5-831ED76A7660}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Replace destination INTF_RG_SCR_AR data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"
+          SQLTask:Connection="{0696FB24-0F77-445F-ADF1-EA8EC0BCEF4F}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xD;&#xA;SET NOCOUNT ON;&#xD;&#xA;&#xD;&#xA;BEGIN TRANSACTION;&#xD;&#xA;&#xD;&#xA;TRUNCATE TABLE [dbo].[INTF_RG_SCR_AR];&#xD;&#xA;&#xD;&#xA;INSERT INTO [dbo].[INTF_RG_SCR_AR] (&#xD;&#xA;    [MSR_PRD_ID],&#xD;&#xA;    [IP_UNQ_ID_BNK],&#xD;&#xA;    [SCR_AR_UNQ_ID],&#xD;&#xA;    [SCR_PVDR_UNQ_ID],&#xD;&#xA;    [Ins_Code],&#xD;&#xA;    [SCR_AR_TP],&#xD;&#xA;    [SCR_AMT_TP],&#xD;&#xA;    [SCR_NMNL_AMT],&#xD;&#xA;    [SCR_AMT_MTD_TP],&#xD;&#xA;    [SCR_ADR_CTY_ID],&#xD;&#xA;    [SCR_ASS_DT],&#xD;&#xA;    [SCR_DUE_DT],&#xD;&#xA;    [SCR_INL_AMT],&#xD;&#xA;    [SCR_INL_AMT_DT]&#xD;&#xA;)&#xD;&#xA;SELECT&#xD;&#xA;    [MSR_PRD_ID],&#xD;&#xA;    [IP_UNQ_ID_BNK],&#xD;&#xA;    [SCR_AR_UNQ_ID],&#xD;&#xA;    [SCR_PVDR_UNQ_ID],&#xD;&#xA;    [Ins_Code],&#xD;&#xA;    [SCR_AR_TP],&#xD;&#xA;    [SCR_AMT_TP],&#xD;&#xA;    [SCR_NMNL_AMT],&#xD;&#xA;    [SCR_AMT_MTD_TP],&#xD;&#xA;    [SCR_ADR_CTY_ID],&#xD;&#xA;    [SCR_ASS_DT],&#xD;&#xA;    [SCR_DUE_DT],&#xD;&#xA;    [SCR_INL_AMT],&#xD;&#xA;    [SCR_INL_AMT_DT]&#xD;&#xA;FROM [SOURCE_LINKED_SERVER].[SOURCE_DATABASE].[dbo].[INTF_RG_SCR_AR];&#xD;&#xA;&#xD;&#xA;COMMIT TRANSACTION;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints />
+</DTS:Executable>
